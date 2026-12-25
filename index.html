@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#11151a" />
-  <title>LAST LIGHT — 1v1 Arena</title>
+  <title>LAST LIGHT — AR Match</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -12,11 +12,14 @@
 </head>
 <body>
   <main class="game-shell">
-    <canvas id="game" aria-label="Last Light third-person shooter game"></canvas>
+    <video id="camera" autoplay muted playsinline aria-label="Rear camera"></video>
+    <canvas id="game" aria-label="Last Light augmented-reality multiplayer shooter"></canvas>
     <div class="vignette"></div>
+    <div class="camera-status" id="cameraStatus"><span></span><b>CAMERA STARTING</b></div>
+
     <header class="topbar">
       <a class="brand" href="#" aria-label="Last Light home"><span class="brand-mark">L</span><span>LAST<span class="brand-light">LIGHT</span></span></a>
-      <div class="match-meta"><span class="live-dot"></span><span>PRIVATE MATCH</span><i></i><span>NEON YARD</span></div>
+      <div class="match-meta"><span class="live-dot"></span><span id="matchMode">PRIVATE MATCH</span><i></i><span id="roomCode">ROOM ----</span></div>
       <button class="sound-button" id="soundBtn" aria-label="Toggle sound"><span class="sound-icon">♪</span><span>SOUND <b>ON</b></span></button>
     </header>
 
@@ -33,21 +36,29 @@
 
     <div class="bottom-hud">
       <div class="player-status"><div class="status-icon">+</div><div class="status-copy"><span>VITALS</span><div class="health-track"><i id="healthFill"></i></div></div><strong id="healthNum">100</strong></div>
-      <div class="combat-tip" id="combatTip"><span class="tip-dot"></span><span>TAG THE TARGET. TAKE THE ROUND.</span></div>
+      <div class="combat-tip" id="combatTip"><span class="tip-dot"></span><span id="combatTipText">CAMERA LINK REQUIRED</span></div>
       <div class="weapon-status"><div class="ammo-copy"><span>AMMO</span><strong><b id="ammoNum">12</b><i>/</i>12</strong></div><div class="weapon-icon">╱╲</div><div class="weapon-name"><strong>VANDAL</strong><span>HEAVY PISTOL <b>▰</b></span></div><div class="reload-mark" id="reloadMark">R</div></div>
     </div>
 
-    <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><i></i><kbd>␣</kbd><span>DODGE</span><i></i><kbd>R</kbd><span>RELOAD</span></div>
 
     <div class="overlay" id="startOverlay">
       <div class="overlay-grain"></div>
       <div class="pretitle"><span></span> DUEL PROTOCOL <span></span></div>
-      <h1>ONE SHOT.<br><span>ONE CHANCE.</span></h1>
-      <p>Lock in. Find your angle. Make it count.</p>
-      <div class="briefing"><div><span class="brief-icon">⌖</span><strong>THIRD-PERSON</strong><small>OVER-THE-SHOULDER CAM</small></div><div><span class="brief-icon">↗</span><strong>FIRST TO 3</strong><small>ROUNDS TO WIN</small></div><div><span class="brief-icon">⌁</span><strong>MOVE + AIM</strong><small>OUTPLAY YOUR RIVAL</small></div></div>
-      <button class="start-button" id="startBtn"><span>ENTER THE YARD</span><b>→</b></button>
-      <div class="start-foot">WASD TO MOVE <i>·</i> MOUSE TO AIM <i>·</i> CLICK TO FIRE</div>
+      <h1>REAL WORLD.<br><span>LIVE TARGETS.</span></h1>
+      <p>Use the rear camera and face another player in the same room.</p>
+      <div class="briefing">
+        <div><span class="brief-icon">◉</span><strong>REAR CAMERA</strong><small>HTTPS REQUIRED</small></div>
+        <div><span class="brief-icon">⌁</span><strong>PRIVATE ROOM</strong><small>SHARE YOUR CODE</small></div>
+        <div><span class="brief-icon">⌖</span><strong>LIVE DUEL</strong><small>FIRST TO 3</small></div>
+      </div>
+      <div class="room-entry">
+        <label for="roomInput">ROOM CODE</label>
+        <input id="roomInput" maxlength="8" autocomplete="off" placeholder="AUTO" />
+        <button class="start-button" id="startBtn"><span>ENTER THE ARENA</span><b>→</b></button>
+      </div>
+      <div class="start-foot">PHONE REAR CAMERA <i>·</i> TWO REAL PLAYERS <i>·</i> LIVE FIRE</div>
     </div>
+
     <div class="round-overlay hidden" id="roundOverlay"><div class="pretitle"><span></span> ROUND COMPLETE <span></span></div><h2 id="roundMessage">ROUND WON</h2><p id="roundSub">Clean work.</p><button class="start-button" id="nextBtn"><span>NEXT ROUND</span><b>→</b></button></div>
     <div class="mobile-controls" id="mobileControls"><div class="joystick" id="joystick"><div class="joy-knob" id="joyKnob"></div></div><button class="fire-button" id="fireBtn">FIRE</button><button class="reload-button" id="mobileReload">↻</button></div>
     <div class="toast" id="toast"></div>
